@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper below."
+title: "Excess-Speed Label Search for Least-Propellant Gravity-Assist Route Planning"
+type: software
+license: BSD-3-Clause
+authors:
+  - family-names: "Wang"
+    given-names: "Jiaqing"
+    affiliation: "Shanghai Jiao Tong University"
+  - family-names: "Wang"
+    given-names: "Jiaqi"
+    affiliation: "The University of Tokyo"
+version: "1.0.0"
+date-released: "2026-12-29"
+repository-code: "https://github.com/panzerjagerWang/ESLS-Gravity-Assist"
+url: "https://panzerjagerwang.github.io/ESLS-Gravity-Assist/"

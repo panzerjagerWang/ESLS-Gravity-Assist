@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Excess-Speed Label Search for Least-Propellant Gravity-Assist Route Planning</title>
+<meta name="description" content="A label search over bodies, epochs and excess speeds that finds least-propellant gravity-assist routes.">
+<meta property="og:title" content="Excess-Speed Label Search for Least-Propellant Gravity-Assist Route Planning">
+<meta property="og:description" content="A label search over bodies, epochs and excess speeds that finds least-propellant gravity-assist routes.">
+<meta property="og:image" content="https://panzerjagerwang.github.io/ESLS-Gravity-Assist/video/poster.jpg">
+<style>
+:root{--bg:#fbfbfa;--fg:#1c2430;--mut:#5b6675;--card:#fff;--line:#dfe3e8;--acc:#0b6e99;--acc2:#e8f3f8;--gcm:#c8553d;--warn:#fff4d6;--warnl:#e6c767}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10151b;--fg:#e6eaef;--mut:#9aa6b4;--card:#171e26;--line:#2a3441;--acc:#6cc4ea;--acc2:#12303d;--gcm:#ef8a6f;--warn:#3a3118;--warnl:#7a6525}}
+:root[data-theme="dark"]{--bg:#10151b;--fg:#e6eaef;--mut:#9aa6b4;--card:#171e26;--line:#2a3441;--acc:#6cc4ea;--acc2:#12303d;--gcm:#ef8a6f;--warn:#3a3118;--warnl:#7a6525}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+.wrap{max-width:1000px;margin:0 auto;padding:0 16px}
+header{padding:48px 0 28px;border-bottom:1px solid var(--line)}
+h1{font-size:clamp(1.6rem,4vw,2.3rem);line-height:1.2;margin:0 0 12px}
+.authors{color:var(--mut);margin:0}
+.authors b{color:var(--fg);font-weight:600}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.btns a,.btns span{padding:8px 14px;border:1px solid var(--acc);color:var(--acc);border-radius:8px;text-decoration:none;font-weight:600;font-size:.95rem}
+.btns span{border-color:var(--line);color:var(--mut);font-weight:500}
+.btns a:hover{background:var(--acc2)}
+nav{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
+nav .wrap{display:flex;gap:18px;overflow-x:auto;padding:10px 16px;white-space:nowrap}
+nav a{color:var(--mut);text-decoration:none;font-size:.92rem}
+nav a:hover{color:var(--acc)}
+section{padding:34px 0 6px}
+h2{font-size:1.4rem;margin:0 0 12px}
+h3{font-size:1.05rem;margin:22px 0 6px}
+figure{margin:18px 0;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px}
+figure img{max-width:100%;height:auto;display:block;margin:0 auto;border-radius:4px}
+figcaption{color:var(--mut);font-size:.9rem;margin-top:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:16px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}
+.stat b{display:block;font-size:1.7rem;color:var(--gcm);line-height:1.2}
+.stat span{color:var(--mut);font-size:.9rem}
+table{border-collapse:collapse;width:100%;background:var(--card);border:1px solid var(--line);font-size:.93rem}
+th,td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}
+th:first-child,td:first-child{text-align:left}
+thead th{background:var(--acc2)}
+tr.ours td{font-weight:700;color:var(--gcm)}
+tr.grp td{background:var(--bg);font-weight:600;color:var(--mut);font-size:.88rem}
+.tblwrap{overflow-x:auto;margin:12px 0}
+.note{background:var(--warn);border:1px solid var(--warnl);border-radius:10px;padding:12px 14px;margin:16px 0}
+.eq{text-align:center;font-size:1.1rem;margin:14px 0;overflow-x:auto;white-space:nowrap;font-family:"Times New Roman",Times,serif}
+code,pre{font-family:ui-monospace,Consolas,monospace;font-size:.88rem}
+pre{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px;overflow-x:auto}
+footer{padding:30px 0 50px;color:var(--mut);font-size:.9rem;border-top:1px solid var(--line);margin-top:34px}
+.theme{float:right;background:none;border:1px solid var(--line);color:var(--mut);border-radius:8px;padding:4px 10px;cursor:pointer}
+.muted{color:var(--mut)}
+video{width:100%;border-radius:8px;background:#000}
+
+figure.narrow{max-width:720px;margin-left:auto;margin-right:auto}
+table.text th,table.text td{text-align:left}
+main a,footer a{color:var(--acc)}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<button class="theme" id="theme" aria-label="Toggle theme">Theme</button>
+<h1>Excess-Speed Label Search for Least-Propellant Gravity-Assist Route Planning</h1>
+<p class="authors">Jiaqing Wang<sup>1,*</sup>, Jiaqi Wang<sup>2</sup></p>
+<p class="authors" style="font-size:.9rem;margin-top:6px"><sup>1</sup> State Key Laboratory of Submarine Geoscience, the Key Laboratory of Polar Ecosystem and Climate Change, Ministry of Education, Shanghai Key Laboratory of Polar Life and Environment Sciences, and the School of Oceanography, Shanghai Jiao Tong University, Shanghai 200240, China<br><sup>2</sup> Department of Environment Systems, Graduate School of Frontier Sciences, The University of Tokyo, Kashiwa, Chiba 277-8563, Japan<br><sup>*</sup> Corresponding author: jiaqing.wang@sjtu.edu.cn</p>
+<div class="btns"><a href="paper/ESLS.pdf">Paper (PDF)</a><a href="https://github.com/panzerjagerWang/ESLS-Gravity-Assist">Code</a><a href="#video">Video</a><a href="#results">Results</a></div>
+</div></header>
+<nav><div class="wrap"><a href="#overview">Overview</a><a href="#video">Video</a><a href="#method">Method</a><a href="#results">Results</a><a href="#limits">Limitations</a><a href="#repro">Reproduce</a><a href="#citation">Citation</a></div></nav>
+<main class="wrap">
+<section id="overview"><h2>Abstract</h2>
+<p>A gravity-assist planner has to choose the flyby bodies, their order and the epochs of all encounters for the least propellant. However, the labels of exact search grow with the square of the grid resolution because each arc cost depends on the velocity left by the previous arc. Therefore, we propose the Excess-Speed Label Search planner. Each label holds a body, a grid epoch, the arrival excess velocity and the delta-v spent. Labels of all sequences merge when their excess speeds at one body and epoch share a cell, because a burnless flyby keeps the speed. With this merge, the labels of all sequences grow far more slowly with the grid resolution than under exact search. The best grid routes are then refined and flown in an N-body model. On eleven cases from Mercury to Pluto at equal computing time, the planner gave the lowest mean delta-v in 10 cases against two hybrid search methods. In the first runs at Saturn, its route needed 4,076 m/s against 6,481 and 6,491 m/s for the two methods in the same time. These results show that a label search merged by excess speed can outperform hybrid search.</p>
+<div class="grid"><div class="stat"><b>10 of 11</b><span>cases with the lowest mean delta-v at equal computing time</span></div><div class="stat"><b>4,076 m/s</b><span>to a Saturn orbit, against 7,829 m/s for a direct transfer</span></div><div class="stat"><b>q<sup>1.4</sup> vs q<sup>2.1</sup></b><span>growth of the labels with the grid refinement q, against exact search</span></div><div class="stat"><b>33 of 33</b><span>routes that passed the N-body check, with at most 16.3 m/s of corrections each</span></div></div>
+<figure class=narrow><img src="img/fig1.jpg" alt="The steps of the planner from the bottom up, the labels of one Jupiter run that reach Earth at one epoch, and a replay o" loading="lazy"><figcaption>The steps of the planner from the bottom up, the labels of one Jupiter run that reach Earth at one epoch, and a replay of the Jupiter route from its log with the planets and the vehicle enlarged. The bars give the mean delta-v against that of the direct transfer in km/s.</figcaption></figure>
+</section>
+<section id="video"><h2>Video</h2><video controls preload="metadata" poster="video/poster.jpg"><source src="video/ESLS_video.mp4" type="video/mp4"></video><p class="muted" style="font-size:.9rem">Narrated video, 3 min 57 s, with a synthetic voice and English subtitles.</p></section>
+<section id="method"><h2>Method</h2>
+<p>Epochs lie on a grid, and each arc between two bodies is an edge of a time-expanded graph. The cost of an arc depends on the velocity that the previous arc left behind, so a plain shortest-path search does not apply. A flyby without a burn turns the excess velocity but keeps its length. ESLS therefore keeps one label per body, epoch and cell of excess speed (400 m/s wide), whatever sequence of flybys led there. The best grid routes are refined and then flown in an N-body model.</p>
+<figure><img src="img/fig2.jpg" alt="(a) Routes on the time-expanded graph from one merge in the Jupiter case. The blue and orange routes reach Earth at one " loading="lazy"><figcaption>(a) Routes on the time-expanded graph from one merge in the Jupiter case. The blue and orange routes reach Earth at one epoch with excess speeds in one cell, and only the cheaper blue route goes on. (b) A flyby turns the excess velocity on a hyperbola.</figcaption></figure><figure><img src="img/fig3.jpg" alt="The pipeline with the numbers and the route of one Jupiter run. Force arrows grow with the logarithm of the force, and t" loading="lazy"><figcaption>The pipeline with the numbers and the route of one Jupiter run. Force arrows grow with the logarithm of the force, and their labels give the sizes from the same log.</figcaption></figure>
+</section>
+<section id="results"><h2>Results</h2>
+<h3>Eleven targets at equal computing time</h3>
+<p>Mean total delta-v in m/s over three seeds. HOC-GA and Enum-DE are the two hybrid search methods. Departures lie between November 2026 and November 2036.</p>
+<div class="tblwrap"><table><thead><tr><th>Case</th><th>Route of ESLS</th><th>ESLS</th><th>HOC-GA</th><th>Enum-DE</th><th>Direct transfer</th></tr></thead><tbody>
+<tr><td>Mercury</td><td>E-V-V-E-V-V-V-V-Me</td><td>6,555</td><td>8,493</td><td>8,438</td><td>11,653</td></tr>
+<tr><td>Venus</td><td>E-V</td><td>4,026</td><td>4,031</td><td>4,027</td><td>4,026</td></tr>
+<tr><td>Mars</td><td>E-V-E-E-Ma</td><td>4,206</td><td>4,274</td><td>4,275</td><td>4,269</td></tr>
+<tr><td>Vesta</td><td>E-V-V-E-Ma-Ma-Vs</td><td>6,089</td><td>6,681</td><td>6,838</td><td>8,677</td></tr>
+<tr><td>Ceres</td><td>E-Ma-Ma-Ma-C</td><td>6,791</td><td>7,862</td><td>8,229</td><td>9,854</td></tr>
+<tr><td>Jupiter</td><td>E-V-E-V-E-E-J</td><td>3,908</td><td>4,855</td><td>5,131</td><td>6,613</td></tr>
+<tr><td>Saturn</td><td>E-V-V-V-E-J-S</td><td>4,076</td><td>6,099</td><td>6,670</td><td>7,829</td></tr>
+<tr><td>Uranus</td><td>E-E-V-E-E-J-U</td><td>4,038</td><td>6,721</td><td>6,688</td><td>8,906</td></tr>
+<tr><td>Neptune</td><td>E-V-E-E-J-N</td><td>4,636</td><td>6,444</td><td>7,234</td><td>9,487</td></tr>
+<tr><td>Pluto</td><td>E-Ma-E-J-P</td><td>11,069</td><td>13,192</td><td>14,232</td><td>18,509</td></tr>
+<tr><td>Pluto flyby</td><td>E-Ma-E-J-P</td><td>4,703</td><td>6,242</td><td>7,268</td><td>12,032</td></tr>
+</tbody></table></div><figure class=narrow><img src="img/fig4.jpg" alt="(a) Mean total delta-v per case with the lowest and highest seed. (b) Best delta-v over CPU time at Saturn for seed 0. H" loading="lazy"><figcaption>(a) Mean total delta-v per case with the lowest and highest seed. (b) Best delta-v over CPU time at Saturn for seed 0. Hollow markers end the runs with ten times the budget. (c) Miss of each arc without correction against the correction burn.</figcaption></figure><figure class=narrow><img src="img/fig5.jpg" alt="(a) Mercury route and (b) Jupiter route in the ecliptic plane. (c) Excess speed and (d) delta-v spent along both routes." loading="lazy"><figcaption>(a) Mercury route and (b) Jupiter route in the ecliptic plane. (c) Excess speed and (d) delta-v spent along both routes.</figcaption></figure><h3>Merge rules</h3>
+<figure class=narrow><img src="img/fig6.jpg" alt="Merge rules on one grid against the refinement q of the grid, for Jupiter and Saturn. (a) Labels kept. (b) Children gene" loading="lazy"><figcaption>Merge rules on one grid against the refinement q of the grid, for Jupiter and Saturn. (a) Labels kept. (b) Children generated. (c) Cheapest route on the grid. (d) Total delta-v after refinement and the N-body check.</figcaption></figure>
+</section>
+<section id="limits"><h2>Limitations</h2>
+<ul>
+<li>The routes are preliminary designs. Their costs rest on patched conics with impulsive burns, approximate ephemerides and no deep-space maneuvers.</li>
+<li>The N-body check covers only the arcs between encounters.</li>
+<li>A grid cannot see a basin narrower than its step, as the Cassini1 benchmark showed.</li>
+<li>The selection of candidates, the margins and the cell width are heuristics set on the cases of this study.</li>
+<li>CPU times come from a desktop processor shared with other jobs.</li>
+</ul>
+</section>
+<section id="repro"><h2>Reproduce</h2>
+<pre><code>git clone https://github.com/panzerjagerWang/ESLS-Gravity-Assist &amp;&amp; cd ESLS-Gravity-Assist
+pip install -e &quot;.[test]&quot;
+python -m esls jupiter --window 2026-11-01 2036-11-01 --out jupiter.json   # plan a route
+cd study
+python run_planner.py esls saturn 0 saturn_s0.json                         # one run of the paper
+python make_tables.py                                                      # tables of the paper from runs/
+cd .. &amp;&amp; python -m pytest -q tests</code></pre>
+<p>The run files of all planners, seeds and ablations are in <a href="https://github.com/panzerjagerWang/ESLS-Gravity-Assist/tree/main/study/runs">study/runs</a>. The code is under the BSD-3-Clause license.</p>
+</section>
+<section id="citation"><h2>Citation</h2>
+<pre><code>@misc{wang2026esls,
+  title  = {Excess-Speed Label Search for Least-Propellant Gravity-Assist Route Planning},
+  author = {Wang, Jiaqing and Wang, Jiaqi},
+  year   = {2026},
+  note   = {Preprint. https://panzerjagerwang.github.io/ESLS-Gravity-Assist/}
+}</code></pre>
+</section>
+</main>
+<footer><div class="wrap">Planet surface maps: Solar System Scope (<a href="https://www.solarsystemscope.com/textures">solarsystemscope.com/textures</a>), CC BY 4.0.</div></footer>
+<script>
+(function(){const r=document.documentElement,b=document.getElementById('theme');const s=localStorage.getItem('theme');if(s)r.dataset.theme=s;
+b.addEventListener('click',()=>{const d=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;r.dataset.theme=d?'light':'dark';localStorage.setItem('theme',r.dataset.theme);});})();
+</script>
+</body>
+</html>

@@ -1,0 +1,837 @@
+{
+ "config": "leg_2",
+ "case": "uranus",
+ "dest": "uranus",
+ "seed": 0,
+ "extra": {
+  "grids": "(1.0,)",
+  "n_tof": "144",
+  "box_scale": "2.0",
+  "merge": "leg",
+  "dt_days": "2.8087834275341925"
+ },
+ "plan_wall_s": 342.77401852607727,
+ "plan_cpu_s": 1874.809196,
+ "stats": {
+  "1.0": [
+   {
+    "depth": 1,
+    "generated": 961206,
+    "labels": 961206,
+    "expanded_next": 530742,
+    "sequences": 18,
+    "bound_ms": 9201.159739682844,
+    "grid_best_ms": {
+     "orbit": 8912.06863102598
+    }
+   },
+   {
+    "depth": 2,
+    "generated": 23053046,
+    "labels": 2584819,
+    "expanded_next": 897865,
+    "sequences": 202,
+    "bound_ms": 6837.674328495734,
+    "grid_best_ms": {
+     "orbit": 6548.583219838871
+    }
+   },
+   {
+    "depth": 3,
+    "generated": 24776020,
+    "labels": 1996010,
+    "expanded_next": 1708347,
+    "sequences": 1607,
+    "bound_ms": 6536.540226466241,
+    "grid_best_ms": {
+     "orbit": 6247.449117809378
+    }
+   },
+   {
+    "depth": 4,
+    "generated": 45342646,
+    "labels": 2947644,
+    "expanded_next": 1816343,
+    "sequences": 10547,
+    "bound_ms": 5244.086675981056,
+    "grid_best_ms": {
+     "orbit": 4954.995567324193
+    }
+   },
+   {
+    "depth": 5,
+    "generated": 29076015,
+    "labels": 2761672,
+    "expanded_next": 1621890,
+    "sequences": 46616,
+    "bound_ms": 4606.602673400328,
+    "grid_best_ms": {
+     "orbit": 4317.511564743465
+    }
+   },
+   {
+    "depth": 6,
+    "generated": 11887,
+    "labels": 7799,
+    "expanded_next": 7799,
+    "sequences": 47,
+    "bound_ms": 4606.602673400328,
+    "grid_best_ms": {
+     "orbit": 4317.511564743465
+    }
+   }
+  ],
+  "before_polish_ms": {
+   "orbit": 4070.5797688983603
+  }
+ },
+ "via": [
+  "venus",
+  "earth",
+  "mars",
+  "jupiter",
+  "saturn",
+  "uranus"
+ ],
+ "dt_days": 2.8087834275341925,
+ "search_wall_s": 203.0880262851715,
+ "search_cpu_s": 1172.130333,
+ "peak_rss_gb": 1.50944,
+ "orbit": {
+  "route": [
+   "earth",
+   "venus",
+   "earth",
+   "earth",
+   "jupiter",
+   "uranus"
+  ],
+  "dv_total_ms": 4016.1,
+  "propellant": {
+   "feasible": true,
+   "total_kg": 17121.1,
+   "by_stage_kg": {
+    "kick": 17121.1,
+    "spacecraft": 0.0
+   },
+   "budget_dv_ms": 8399.3,
+   "shortfall_ms": 0.0,
+   "left_kg": 7078.9
+  },
+  "depart": "2029-11-10",
+  "arrive": "2049-12-31",
+  "duration_days": 7356.5,
+  "duration_years": 20.14,
+  "epochs_days": [
+   10905.985174596535,
+   141.84236857951376,
+   324.5026559729681,
+   829.0757352747161,
+   1022.5615730726222,
+   5038.532490240835
+  ],
+  "branches": [
+   0,
+   0,
+   1,
+   0,
+   0
+  ],
+  "modes": [
+   "start",
+   "flyby",
+   "flyby",
+   "flyby",
+   "flyby",
+   "orbit"
+  ],
+  "legs": [
+   {
+    "from": "earth",
+    "to": "venus",
+    "depart": "2029-11-10",
+    "arrive": "2030-04-01",
+    "tof_days": 141.8,
+    "vinf_out_kms": 3.469,
+    "vinf_in_kms": 5.572,
+    "dv_dep_ms": 3737.5,
+    "dv_arr_ms": 0.0,
+    "arc": "start->flyby"
+   },
+   {
+    "from": "venus",
+    "to": "earth",
+    "depart": "2030-04-01",
+    "arrive": "2031-02-19",
+    "tof_days": 324.5,
+    "vinf_out_kms": 5.572,
+    "vinf_in_kms": 9.685,
+    "dv_dep_ms": 0.0,
+    "dv_arr_ms": 0.0,
+    "arc": "flyby->flyby"
+   },
+   {
+    "from": "earth",
+    "to": "earth",
+    "depart": "2031-02-19",
+    "arrive": "2033-05-28",
+    "tof_days": 829.1,
+    "vinf_out_kms": 9.685,
+    "vinf_in_kms": 9.723,
+    "dv_dep_ms": 0.0,
+    "dv_arr_ms": 0.0,
+    "arc": "flyby->flyby revs=1/0"
+   },
+   {
+    "from": "earth",
+    "to": "jupiter",
+    "depart": "2033-05-28",
+    "arrive": "2036-03-16",
+    "tof_days": 1022.6,
+    "vinf_out_kms": 9.723,
+    "vinf_in_kms": 6.082,
+    "dv_dep_ms": 0.0,
+    "dv_arr_ms": 0.0,
+    "arc": "flyby->flyby"
+   },
+   {
+    "from": "jupiter",
+    "to": "uranus",
+    "depart": "2036-03-16",
+    "arrive": "2049-12-31",
+    "tof_days": 5038.5,
+    "vinf_out_kms": 6.082,
+    "vinf_in_kms": 3.324,
+    "dv_dep_ms": 0.1,
+    "dv_arr_ms": 278.5,
+    "arc": "flyby->orbit"
+   }
+  ],
+  "check": {
+   "legs": [
+    {
+     "leg": "earth->venus",
+     "two_body_closure_km": 0.0,
+     "uncorrected_miss_km": 3159.5,
+     "midcourse_tcm_ms": 0.24,
+     "retarget_at": 0.5,
+     "corrected_miss_km": 0.029
+    },
+    {
+     "leg": "venus->earth",
+     "two_body_closure_km": 0.0,
+     "uncorrected_miss_km": 18773.3,
+     "midcourse_tcm_ms": 0.57,
+     "retarget_at": 0.5,
+     "corrected_miss_km": 0.419
+    },
+    {
+     "leg": "earth->earth",
+     "two_body_closure_km": 0.0,
+     "uncorrected_miss_km": 173747.6,
+     "midcourse_tcm_ms": 5.41,
+     "retarget_at": 0.5,
+     "corrected_miss_km": 0.046
+    },
+    {
+     "leg": "earth->jupiter",
+     "two_body_closure_km": 0.0,
+     "uncorrected_miss_km": 92201.6,
+     "midcourse_tcm_ms": 1.71,
+     "retarget_at": 0.5,
+     "corrected_miss_km": 0.0
+    },
+    {
+     "leg": "jupiter->uranus",
+     "two_body_closure_km": 0.0,
+     "uncorrected_miss_km": 1469424.7,
+     "midcourse_tcm_ms": 5.93,
+     "retarget_at": 0.5,
+     "corrected_miss_km": 0.001
+    }
+   ],
+   "flybys": [
+    {
+     "body": "venus",
+     "date": "2030-04-01",
+     "altitude_km": 5375.2,
+     "min_altitude_km": 300.0,
+     "soi_km": 616280.4,
+     "dv_ms": 0.0,
+     "vinf_in_kms": 5.572,
+     "vinf_out_kms": 5.572,
+     "turn_needed_deg": 57.107,
+     "turn_of_hyperbola_deg": 57.107
+    },
+    {
+     "body": "earth",
+     "date": "2031-02-19",
+     "altitude_km": 5448.4,
+     "min_altitude_km": 300.0,
+     "soi_km": 924649.2,
+     "dv_ms": 0.0,
+     "vinf_in_kms": 9.685,
+     "vinf_out_kms": 9.685,
+     "turn_needed_deg": 30.656,
+     "turn_of_hyperbola_deg": 30.656
+    },
+    {
+     "body": "earth",
+     "date": "2033-05-28",
+     "altitude_km": 300.0,
+     "min_altitude_km": 300.0,
+     "soi_km": 924649.2,
+     "dv_ms": 0.0,
+     "vinf_in_kms": 9.723,
+     "vinf_out_kms": 9.723,
+     "turn_needed_deg": 45.535,
+     "turn_of_hyperbola_deg": 45.535
+    },
+    {
+     "body": "jupiter",
+     "date": "2036-03-16",
+     "altitude_km": 410802.6,
+     "min_altitude_km": 6000.0,
+     "soi_km": 48205582.4,
+     "dv_ms": 0.07,
+     "vinf_in_kms": 6.082,
+     "vinf_out_kms": 6.082,
+     "turn_needed_deg": 122.46,
+     "turn_of_hyperbola_deg": 122.46
+    }
+   ],
+   "tcm_total_ms": 13.86,
+   "passed": true
+  },
+  "propellant_with_tcm": {
+   "feasible": true,
+   "total_kg": 17157.9,
+   "by_stage_kg": {
+    "kick": 17157.9,
+    "spacecraft": 0.0
+   },
+   "budget_dv_ms": 8399.3,
+   "shortfall_ms": 0.0,
+   "left_kg": 7042.1
+  },
+  "direct_ms": 8906.38956677753,
+  "max_duration_years": 22.0,
+  "others": [
+   {
+    "route": [
+     "earth",
+     "venus",
+     "earth",
+     "earth",
+     "jupiter",
+     "uranus"
+    ],
+    "branches": [
+     0,
+     0,
+     1,
+     0,
+     0
+    ],
+    "dv_total_ms": 4016.098492182464,
+    "grid_dv_ms": 4366.3,
+    "years": 20.141039899084614
+   },
+   {
+    "route": [
+     "earth",
+     "earth",
+     "venus",
+     "earth",
+     "earth",
+     "jupiter",
+     "uranus"
+    ],
+    "branches": [
+     3,
+     0,
+     0,
+     1,
+     0,
+     0
+    ],
+    "dv_total_ms": 4042.0551157208283,
+    "grid_dv_ms": 4476.1,
+    "years": 21.999999539492247
+   },
+   {
+    "route": [
+     "earth",
+     "venus",
+     "earth",
+     "earth",
+     "earth",
+     "jupiter",
+     "uranus"
+    ],
+    "branches": [
+     0,
+     0,
+     1,
+     0,
+     0,
+     0
+    ],
+    "dv_total_ms": 4054.9066117609455,
+    "grid_dv_ms": 4580.7,
+    "years": 19.946382657040665
+   },
+   {
+    "route": [
+     "earth",
+     "earth",
+     "venus",
+     "earth",
+     "earth",
+     "jupiter",
+     "uranus"
+    ],
+    "branches": [
+     2,
+     0,
+     0,
+     1,
+     0,
+     0
+    ],
+    "dv_total_ms": 4100.527143624332,
+    "grid_dv_ms": 4487.1,
+    "years": 21.613025973974576
+   },
+   {
+    "route": [
+     "earth",
+     "earth",
+     "venus",
+     "earth",
+     "earth",
+     "jupiter",
+     "uranus"
+    ],
+    "branches": [
+     1,
+     0,
+     0,
+     1,
+     0,
+     0
+    ],
+    "dv_total_ms": 4143.80471730673,
+    "grid_dv_ms": 4394.5,
+    "years": 21.584118784502436
+   },
+   {
+    "route": [
+     "earth",
+     "earth",
+     "venus",
+     "earth",
+     "earth",
+     "jupiter",
+     "uranus"
+    ],
+    "branches": [
+     1,
+     0,
+     1,
+     0,
+     0,
+     0
+    ],
+    "dv_total_ms": 4156.396428472031,
+    "grid_dv_ms": 4410.9,
+    "years": 21.60804769496738
+   },
+   {
+    "route": [
+     "earth",
+     "venus",
+     "earth",
+     "earth",
+     "jupiter",
+     "uranus"
+    ],
+    "branches": [
+     0,
+     1,
+     0,
+     0,
+     0
+    ],
+    "dv_total_ms": 4156.879801507934,
+    "grid_dv_ms": 4317.5,
+    "years": 20.091155797077267
+   },
+   {
+    "route": [
+     "earth",
+     "venus",
+     "venus",
+     "earth",
+     "earth",
+     "jupiter",
+     "uranus"
+    ],
+    "branches": [
+     0,
+     2,
+     0,
+     1,
+     0,
+     0
+    ],
+    "dv_total_ms": 4205.306472449829,
+    "grid_dv_ms": 4457.7,
+    "years": 21.78353692057406
+   },
+   {
+    "route": [
+     "earth",
+     "venus",
+     "earth",
+     "earth",
+     "earth",
+     "jupiter",
+     "uranus"
+    ],
+    "branches": [
+     0,
+     1,
+     4,
+     1,
+     0,
+     0
+    ],
+    "dv_total_ms": 4240.304792830984,
+    "grid_dv_ms": 4676.1,
+    "years": 20.78350527463762
+   },
+   {
+    "route": [
+     "earth",
+     "earth",
+     "venus",
+     "earth",
+     "earth",
+     "jupiter",
+     "uranus"
+    ],
+    "branches": [
+     2,
+     0,
+     1,
+     0,
+     0,
+     0
+    ],
+    "dv_total_ms": 4243.492175843097,
+    "grid_dv_ms": 4632.0,
+    "years": 19.999628143249485
+   },
+   {
+    "route": [
+     "earth",
+     "venus",
+     "venus",
+     "earth",
+     "earth",
+     "jupiter",
+     "uranus"
+    ],
+    "branches": [
+     2,
+     0,
+     1,
+     0,
+     0,
+     0
+    ],
+    "dv_total_ms": 4257.206647699842,
+    "grid_dv_ms": 4648.5,
+    "years": 21.8698123455331
+   },
+   {
+    "route": [
+     "earth",
+     "venus",
+     "earth",
+     "earth",
+     "jupiter",
+     "uranus"
+    ],
+    "branches": [
+     1,
+     0,
+     3,
+     0,
+     0
+    ],
+    "dv_total_ms": 4271.856103731203,
+    "grid_dv_ms": 4688.5,
+    "years": 21.87751633054026
+   },
+   {
+    "route": [
+     "earth",
+     "venus",
+     "earth",
+     "earth",
+     "earth",
+     "jupiter",
+     "uranus"
+    ],
+    "branches": [
+     0,
+     1,
+     0,
+     1,
+     0,
+     0
+    ],
+    "dv_total_ms": 4272.182358109663,
+    "grid_dv_ms": 4669.9,
+    "years": 19.29696145946009
+   },
+   {
+    "route": [
+     "earth",
+     "venus",
+     "venus",
+     "earth",
+     "earth",
+     "jupiter",
+     "uranus"
+    ],
+    "branches": [
+     0,
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    "dv_total_ms": 4307.696009732099,
+    "grid_dv_ms": 4481.0,
+    "years": 20.13939508500621
+   },
+   {
+    "route": [
+     "earth",
+     "venus",
+     "venus",
+     "earth",
+     "earth",
+     "jupiter",
+     "uranus"
+    ],
+    "branches": [
+     2,
+     2,
+     0,
+     0,
+     0,
+     0
+    ],
+    "dv_total_ms": 4327.081882837139,
+    "grid_dv_ms": 4721.8,
+    "years": 21.918425021982934
+   },
+   {
+    "route": [
+     "earth",
+     "venus",
+     "earth",
+     "earth",
+     "jupiter",
+     "uranus"
+    ],
+    "branches": [
+     1,
+     0,
+     1,
+     0,
+     0
+    ],
+    "dv_total_ms": 4333.140797210011,
+    "grid_dv_ms": 5040.0,
+    "years": 18.705159736155665
+   },
+   {
+    "route": [
+     "earth",
+     "venus",
+     "venus",
+     "earth",
+     "earth",
+     "jupiter",
+     "uranus"
+    ],
+    "branches": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "dv_total_ms": 4352.762554817651,
+    "grid_dv_ms": 4455.7,
+    "years": 20.16527325471484
+   },
+   {
+    "route": [
+     "earth",
+     "venus",
+     "earth",
+     "venus",
+     "earth",
+     "jupiter",
+     "uranus"
+    ],
+    "branches": [
+     0,
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    "dv_total_ms": 4362.129144511522,
+    "grid_dv_ms": 4492.6,
+    "years": 19.141702096113534
+   },
+   {
+    "route": [
+     "earth",
+     "venus",
+     "venus",
+     "earth",
+     "jupiter",
+     "uranus"
+    ],
+    "branches": [
+     0,
+     2,
+     0,
+     0,
+     0
+    ],
+    "dv_total_ms": 4390.6186948524555,
+    "grid_dv_ms": 4847.1,
+    "years": 18.496957594326112
+   },
+   {
+    "route": [
+     "earth",
+     "earth",
+     "venus",
+     "earth",
+     "earth",
+     "jupiter",
+     "uranus"
+    ],
+    "branches": [
+     1,
+     2,
+     0,
+     1,
+     0,
+     0
+    ],
+    "dv_total_ms": 4391.0928462863885,
+    "grid_dv_ms": 4827.8,
+    "years": 20.18598224611072
+   },
+   {
+    "route": [
+     "earth",
+     "venus",
+     "venus",
+     "earth",
+     "earth",
+     "jupiter",
+     "uranus"
+    ],
+    "branches": [
+     2,
+     0,
+     0,
+     1,
+     0,
+     0
+    ],
+    "dv_total_ms": 4391.148580943742,
+    "grid_dv_ms": 4801.7,
+    "years": 18.975159525829497
+   },
+   {
+    "route": [
+     "earth",
+     "venus",
+     "earth",
+     "earth",
+     "jupiter",
+     "uranus"
+    ],
+    "branches": [
+     2,
+     0,
+     1,
+     0,
+     0
+    ],
+    "dv_total_ms": 4404.579476890727,
+    "grid_dv_ms": 4593.4,
+    "years": 21.99998980979981
+   },
+   {
+    "route": [
+     "earth",
+     "venus",
+     "venus",
+     "earth",
+     "earth",
+     "jupiter",
+     "uranus"
+    ],
+    "branches": [
+     2,
+     4,
+     0,
+     0,
+     0,
+     0
+    ],
+    "dv_total_ms": 4408.119201782032,
+    "grid_dv_ms": 4686.6,
+    "years": 21.877273389626676
+   },
+   {
+    "route": [
+     "earth",
+     "venus",
+     "earth",
+     "earth",
+     "jupiter",
+     "uranus"
+    ],
+    "branches": [
+     2,
+     1,
+     0,
+     0,
+     0
+    ],
+    "dv_total_ms": 4410.453651154621,
+    "grid_dv_ms": 4927.3,
+    "years": 21.863907506540603
+   }
+  ]
+ },
+ "total_wall_s": 399.52339243888855
+}

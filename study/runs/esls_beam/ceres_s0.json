@@ -1,0 +1,314 @@
+{
+ "config": "esls_beam",
+ "case": "ceres",
+ "dest": "ceres",
+ "seed": 0,
+ "extra": {
+  "merge": "speed",
+  "n_tof": "144",
+  "box_scale": "2.0",
+  "dt_days": "2.8087834275341925",
+  "beam": "550641"
+ },
+ "plan_wall_s": 738.8866038322449,
+ "plan_cpu_s": 3727.842491,
+ "stats": {
+  "1.0": [
+   {
+    "depth": 1,
+    "generated": 852708,
+    "labels": 550641,
+    "expanded_next": 512042,
+    "sequences": 14,
+    "bound_ms": 10211.154240202066,
+    "grid_best_ms": {
+     "orbit": 9914.339855488972
+    }
+   },
+   {
+    "depth": 2,
+    "generated": 16774948,
+    "labels": 550641,
+    "expanded_next": 550641,
+    "sequences": 53,
+    "bound_ms": 10211.154240202066,
+    "grid_best_ms": {
+     "orbit": 9914.339855488972
+    }
+   },
+   {
+    "depth": 3,
+    "generated": 34183578,
+    "labels": 550641,
+    "expanded_next": 550641,
+    "sequences": 63,
+    "bound_ms": 10211.154240202066,
+    "grid_best_ms": {
+     "orbit": 9914.339855488972
+    }
+   },
+   {
+    "depth": 4,
+    "generated": 11163384,
+    "labels": 550641,
+    "expanded_next": 550641,
+    "sequences": 100,
+    "bound_ms": 10211.154240202066,
+    "grid_best_ms": {
+     "orbit": 9914.339855488972
+    }
+   },
+   {
+    "depth": 5,
+    "generated": 12319326,
+    "labels": 550641,
+    "expanded_next": 550641,
+    "sequences": 121,
+    "bound_ms": 10211.154240202066,
+    "grid_best_ms": {
+     "orbit": 9914.339855488972
+    }
+   }
+  ],
+  "0.83": [
+   {
+    "depth": 1,
+    "generated": 1035462,
+    "labels": 550641,
+    "expanded_next": 526449,
+    "sequences": 14,
+    "bound_ms": 10214.489142006363,
+    "grid_best_ms": {
+     "orbit": 9917.674757293269
+    }
+   },
+   {
+    "depth": 2,
+    "generated": 18536618,
+    "labels": 550641,
+    "expanded_next": 550641,
+    "sequences": 48,
+    "bound_ms": 10214.489142006363,
+    "grid_best_ms": {
+     "orbit": 9917.674757293269
+    }
+   },
+   {
+    "depth": 3,
+    "generated": 32139478,
+    "labels": 550641,
+    "expanded_next": 550641,
+    "sequences": 57,
+    "bound_ms": 10214.489142006363,
+    "grid_best_ms": {
+     "orbit": 9917.674757293269
+    }
+   },
+   {
+    "depth": 4,
+    "generated": 9801199,
+    "labels": 550641,
+    "expanded_next": 550641,
+    "sequences": 92,
+    "bound_ms": 10214.489142006363,
+    "grid_best_ms": {
+     "orbit": 9917.674757293269
+    }
+   },
+   {
+    "depth": 5,
+    "generated": 11660949,
+    "labels": 550641,
+    "expanded_next": 550641,
+    "sequences": 127,
+    "bound_ms": 10214.489142006363,
+    "grid_best_ms": {
+     "orbit": 9917.674757293269
+    }
+   }
+  ],
+  "0.69": [
+   {
+    "depth": 1,
+    "generated": 1252950,
+    "labels": 550641,
+    "expanded_next": 540541,
+    "sequences": 14,
+    "bound_ms": 10209.328256436122,
+    "grid_best_ms": {
+     "orbit": 9912.513871723027
+    }
+   },
+   {
+    "depth": 2,
+    "generated": 19811301,
+    "labels": 550641,
+    "expanded_next": 550641,
+    "sequences": 32,
+    "bound_ms": 10209.328256436122,
+    "grid_best_ms": {
+     "orbit": 9912.513871723027
+    }
+   },
+   {
+    "depth": 3,
+    "generated": 30119004,
+    "labels": 550641,
+    "expanded_next": 550641,
+    "sequences": 77,
+    "bound_ms": 10209.328256436122,
+    "grid_best_ms": {
+     "orbit": 9912.513871723027
+    }
+   },
+   {
+    "depth": 4,
+    "generated": 10696249,
+    "labels": 550641,
+    "expanded_next": 550641,
+    "sequences": 180,
+    "bound_ms": 10209.328256436122,
+    "grid_best_ms": {
+     "orbit": 9912.513871723027
+    }
+   },
+   {
+    "depth": 5,
+    "generated": 11739509,
+    "labels": 550641,
+    "expanded_next": 550641,
+    "sequences": 231,
+    "bound_ms": 10209.328256436122,
+    "grid_best_ms": {
+     "orbit": 9912.513871723027
+    }
+   }
+  ],
+  "before_polish_ms": {
+   "orbit": 9853.818835908121
+  }
+ },
+ "via": [
+  "venus",
+  "earth",
+  "mars"
+ ],
+ "dt_days": 2.808783427534193,
+ "search_wall_s": 730.7948150634766,
+ "search_cpu_s": 3705.345442,
+ "peak_rss_gb": 1.532212,
+ "orbit": {
+  "route": [
+   "earth",
+   "ceres"
+  ],
+  "dv_total_ms": 9853.8,
+  "propellant": {
+   "feasible": false,
+   "total_kg": 24200.0,
+   "by_stage_kg": {
+    "kick": 20000.0,
+    "spacecraft": 4200.0
+   },
+   "budget_dv_ms": 8399.3,
+   "shortfall_ms": 1454.5,
+   "left_kg": 0.0
+  },
+  "depart": "2027-06-09",
+  "arrive": "2031-05-02",
+  "duration_days": 1423.6,
+  "duration_years": 3.9,
+  "epochs_days": [
+   10020.50158813876,
+   1423.6237634979477
+  ],
+  "branches": [
+   2
+  ],
+  "modes": [
+   "start",
+   "orbit"
+  ],
+  "legs": [
+   {
+    "from": "earth",
+    "to": "ceres",
+    "depart": "2027-06-09",
+    "arrive": "2031-05-02",
+    "tof_days": 1423.6,
+    "vinf_out_kms": 6.661,
+    "vinf_in_kms": 5.262,
+    "dv_dep_ms": 5070.5,
+    "dv_arr_ms": 4783.3,
+    "arc": "start->orbit revs=1/1"
+   }
+  ],
+  "check": {
+   "legs": [
+    {
+     "leg": "earth->ceres",
+     "two_body_closure_km": 0.0,
+     "uncorrected_miss_km": 129656.8,
+     "midcourse_tcm_ms": 8.56,
+     "retarget_at": 0.5,
+     "corrected_miss_km": 0.225
+    }
+   ],
+   "flybys": [],
+   "tcm_total_ms": 8.56,
+   "passed": true
+  },
+  "propellant_with_tcm": {
+   "feasible": false,
+   "total_kg": 24200.0,
+   "by_stage_kg": {
+    "kick": 20000.0,
+    "spacecraft": 4200.0
+   },
+   "budget_dv_ms": 8399.3,
+   "shortfall_ms": 1463.1,
+   "left_kg": 0.0
+  },
+  "direct_ms": 9853.818835908121,
+  "max_duration_years": 12.0,
+  "others": [
+   {
+    "route": [
+     "earth",
+     "ceres"
+    ],
+    "branches": [
+     2
+    ],
+    "dv_total_ms": 9853.818835908121,
+    "grid_dv_ms": 9914.3,
+    "years": 3.8976694414728206
+   },
+   {
+    "route": [
+     "earth",
+     "ceres"
+    ],
+    "branches": [
+     0
+    ],
+    "dv_total_ms": 10118.404392125389,
+    "grid_dv_ms": 10120.1,
+    "years": 1.519081084584824
+   },
+   {
+    "route": [
+     "earth",
+     "ceres"
+    ],
+    "branches": [
+     1
+    ],
+    "dv_total_ms": 11294.625215024244,
+    "grid_dv_ms": 12257.8,
+    "years": 3.6914894583459033
+   }
+  ]
+ },
+ "total_wall_s": 740.5884139537811
+}

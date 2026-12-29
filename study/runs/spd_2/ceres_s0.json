@@ -1,0 +1,766 @@
+{
+ "config": "spd_2",
+ "case": "ceres",
+ "dest": "ceres",
+ "seed": 0,
+ "extra": {
+  "grids": "(1.0,)",
+  "n_tof": "144",
+  "box_scale": "2.0",
+  "merge": "speed",
+  "dt_days": "2.8087834275341925"
+ },
+ "plan_wall_s": 168.9377589225769,
+ "plan_cpu_s": 874.04083,
+ "stats": {
+  "1.0": [
+   {
+    "depth": 1,
+    "generated": 852708,
+    "labels": 272659,
+    "expanded_next": 124291,
+    "sequences": 14,
+    "bound_ms": 10211.154240202066,
+    "grid_best_ms": {
+     "orbit": 9914.339855488972
+    }
+   },
+   {
+    "depth": 2,
+    "generated": 4555184,
+    "labels": 228270,
+    "expanded_next": 189325,
+    "sequences": 148,
+    "bound_ms": 8915.220677882373,
+    "grid_best_ms": {
+     "orbit": 8618.406293169279
+    }
+   },
+   {
+    "depth": 3,
+    "generated": 7355189,
+    "labels": 305178,
+    "expanded_next": 260293,
+    "sequences": 1319,
+    "bound_ms": 7792.751525142241,
+    "grid_best_ms": {
+     "orbit": 7495.937140429147
+    }
+   },
+   {
+    "depth": 4,
+    "generated": 8952552,
+    "labels": 345423,
+    "expanded_next": 310803,
+    "sequences": 7437,
+    "bound_ms": 7792.751525142241,
+    "grid_best_ms": {
+     "orbit": 7495.937140429147
+    }
+   },
+   {
+    "depth": 5,
+    "generated": 9049326,
+    "labels": 372885,
+    "expanded_next": 334384,
+    "sequences": 27195,
+    "bound_ms": 7762.077122214661,
+    "grid_best_ms": {
+     "orbit": 7465.262737501567
+    }
+   },
+   {
+    "depth": 6,
+    "generated": 225630,
+    "labels": 36178,
+    "expanded_next": 0,
+    "sequences": 5242,
+    "bound_ms": 7510.096251704741,
+    "grid_best_ms": {
+     "orbit": 7213.281866991647
+    }
+   }
+  ],
+  "before_polish_ms": {
+   "orbit": 6888.495779122231
+  }
+ },
+ "via": [
+  "venus",
+  "earth",
+  "mars"
+ ],
+ "dt_days": 2.8087834275341925,
+ "search_wall_s": 37.328633308410645,
+ "search_cpu_s": 195.305936,
+ "peak_rss_gb": 0.560392,
+ "orbit": {
+  "route": [
+   "earth",
+   "mars",
+   "mars",
+   "mars",
+   "ceres"
+  ],
+  "dv_total_ms": 6779.6,
+  "propellant": {
+   "feasible": true,
+   "total_kg": 22550.4,
+   "by_stage_kg": {
+    "kick": 20000.0,
+    "spacecraft": 2550.4
+   },
+   "budget_dv_ms": 8399.3,
+   "shortfall_ms": 0.0,
+   "left_kg": 1649.6
+  },
+  "depart": "2033-04-06",
+  "arrive": "2040-08-17",
+  "duration_days": 2690.0,
+  "duration_years": 7.36,
+  "epochs_days": [
+   12149.38227913086,
+   182.08411175986683,
+   932.7847173774808,
+   1001.4271523958859,
+   573.7495118656478
+  ],
+  "branches": [
+   0,
+   2,
+   1,
+   0
+  ],
+  "modes": [
+   "start",
+   "flyby",
+   "flyby",
+   "flyby",
+   "orbit"
+  ],
+  "legs": [
+   {
+    "from": "earth",
+    "to": "mars",
+    "depart": "2033-04-06",
+    "arrive": "2033-10-05",
+    "tof_days": 182.1,
+    "vinf_out_kms": 2.905,
+    "vinf_in_kms": 3.778,
+    "dv_dep_ms": 3579.7,
+    "dv_arr_ms": 0.0,
+    "arc": "start->flyby"
+   },
+   {
+    "from": "mars",
+    "to": "mars",
+    "depart": "2033-10-05",
+    "arrive": "2036-04-25",
+    "tof_days": 932.8,
+    "vinf_out_kms": 3.778,
+    "vinf_in_kms": 3.802,
+    "dv_dep_ms": 0.0,
+    "dv_arr_ms": 0.0,
+    "arc": "flyby->flyby revs=1/1"
+   },
+   {
+    "from": "mars",
+    "to": "mars",
+    "depart": "2036-04-25",
+    "arrive": "2039-01-22",
+    "tof_days": 1001.4,
+    "vinf_out_kms": 3.802,
+    "vinf_in_kms": 3.795,
+    "dv_dep_ms": 0.0,
+    "dv_arr_ms": 0.0,
+    "arc": "flyby->flyby revs=1/0"
+   },
+   {
+    "from": "mars",
+    "to": "ceres",
+    "depart": "2039-01-22",
+    "arrive": "2040-08-17",
+    "tof_days": 573.7,
+    "vinf_out_kms": 3.795,
+    "vinf_in_kms": 3.668,
+    "dv_dep_ms": 0.0,
+    "dv_arr_ms": 3199.9,
+    "arc": "flyby->orbit"
+   }
+  ],
+  "check": {
+   "legs": [
+    {
+     "leg": "earth->mars",
+     "two_body_closure_km": 0.0,
+     "uncorrected_miss_km": 11497.1,
+     "midcourse_tcm_ms": 1.67,
+     "retarget_at": 0.5,
+     "corrected_miss_km": 0.011
+    },
+    {
+     "leg": "mars->mars",
+     "two_body_closure_km": 0.0,
+     "uncorrected_miss_km": 44171.0,
+     "midcourse_tcm_ms": 0.8,
+     "retarget_at": 0.5,
+     "corrected_miss_km": 0.002
+    },
+    {
+     "leg": "mars->mars",
+     "two_body_closure_km": 0.0,
+     "uncorrected_miss_km": 64441.1,
+     "midcourse_tcm_ms": 2.03,
+     "retarget_at": 0.5,
+     "corrected_miss_km": 0.014
+    },
+    {
+     "leg": "mars->ceres",
+     "two_body_closure_km": 0.0,
+     "uncorrected_miss_km": 164870.5,
+     "midcourse_tcm_ms": 6.59,
+     "retarget_at": 0.5,
+     "corrected_miss_km": 0.0
+    }
+   ],
+   "flybys": [
+    {
+     "body": "mars",
+     "date": "2033-10-05",
+     "altitude_km": 907.8,
+     "min_altitude_km": 200.0,
+     "soi_km": 577239.2,
+     "dv_ms": 0.0,
+     "vinf_in_kms": 3.778,
+     "vinf_out_kms": 3.778,
+     "turn_needed_deg": 48.503,
+     "turn_of_hyperbola_deg": 48.503
+    },
+    {
+     "body": "mars",
+     "date": "2036-04-25",
+     "altitude_km": 12227.5,
+     "min_altitude_km": 200.0,
+     "soi_km": 577239.2,
+     "dv_ms": 0.0,
+     "vinf_in_kms": 3.802,
+     "vinf_out_kms": 3.802,
+     "turn_needed_deg": 18.341,
+     "turn_of_hyperbola_deg": 18.341
+    },
+    {
+     "body": "mars",
+     "date": "2039-01-22",
+     "altitude_km": 200.0,
+     "min_altitude_km": 200.0,
+     "soi_km": 577239.2,
+     "dv_ms": 0.0,
+     "vinf_in_kms": 3.795,
+     "vinf_out_kms": 3.795,
+     "turn_needed_deg": 53.825,
+     "turn_of_hyperbola_deg": 53.825
+    }
+   ],
+   "tcm_total_ms": 11.09,
+   "passed": true
+  },
+  "propellant_with_tcm": {
+   "feasible": true,
+   "total_kg": 22564.8,
+   "by_stage_kg": {
+    "kick": 20000.0,
+    "spacecraft": 2564.8
+   },
+   "budget_dv_ms": 8399.3,
+   "shortfall_ms": 0.0,
+   "left_kg": 1635.2
+  },
+  "direct_ms": 9853.818835908125,
+  "max_duration_years": 12.0,
+  "others": [
+   {
+    "route": [
+     "earth",
+     "mars",
+     "mars",
+     "mars",
+     "ceres"
+    ],
+    "branches": [
+     0,
+     2,
+     1,
+     0
+    ],
+    "dv_total_ms": 6779.586258104593,
+    "grid_dv_ms": 8489.5,
+    "years": 7.364943171523289
+   },
+   {
+    "route": [
+     "earth",
+     "earth",
+     "mars",
+     "mars",
+     "mars",
+     "ceres"
+    ],
+    "branches": [
+     2,
+     0,
+     2,
+     1,
+     0
+    ],
+    "dv_total_ms": 6779.25338793623,
+    "grid_dv_ms": 8491.4,
+    "years": 8.740827405490274
+   },
+   {
+    "route": [
+     "earth",
+     "venus",
+     "venus",
+     "earth",
+     "mars",
+     "mars",
+     "ceres"
+    ],
+    "branches": [
+     2,
+     1,
+     1,
+     0,
+     1,
+     0
+    ],
+    "dv_total_ms": 6886.140295625803,
+    "grid_dv_ms": 7320.1,
+    "years": 8.223201809322052
+   },
+   {
+    "route": [
+     "earth",
+     "mars",
+     "earth",
+     "earth",
+     "mars",
+     "mars",
+     "ceres"
+    ],
+    "branches": [
+     0,
+     1,
+     3,
+     0,
+     1,
+     0
+    ],
+    "dv_total_ms": 7059.624414989696,
+    "grid_dv_ms": 7213.3,
+    "years": 11.459576834846613
+   },
+   {
+    "route": [
+     "earth",
+     "venus",
+     "venus",
+     "earth",
+     "mars",
+     "mars",
+     "ceres"
+    ],
+    "branches": [
+     2,
+     2,
+     0,
+     0,
+     1,
+     0
+    ],
+    "dv_total_ms": 7073.2777627985615,
+    "grid_dv_ms": 7972.7,
+    "years": 7.93398775036643
+   },
+   {
+    "route": [
+     "earth",
+     "venus",
+     "venus",
+     "earth",
+     "mars",
+     "mars",
+     "ceres"
+    ],
+    "branches": [
+     0,
+     3,
+     0,
+     0,
+     1,
+     0
+    ],
+    "dv_total_ms": 7269.580922731393,
+    "grid_dv_ms": 7684.4,
+    "years": 7.591496585176151
+   },
+   {
+    "route": [
+     "earth",
+     "mars",
+     "earth",
+     "earth",
+     "mars",
+     "mars",
+     "ceres"
+    ],
+    "branches": [
+     2,
+     0,
+     2,
+     0,
+     1,
+     0
+    ],
+    "dv_total_ms": 7271.751159399278,
+    "grid_dv_ms": 7949.0,
+    "years": 11.914627031691854
+   },
+   {
+    "route": [
+     "earth",
+     "venus",
+     "venus",
+     "earth",
+     "mars",
+     "mars",
+     "ceres"
+    ],
+    "branches": [
+     2,
+     4,
+     0,
+     0,
+     1,
+     0
+    ],
+    "dv_total_ms": 7320.381415964544,
+    "grid_dv_ms": 7898.5,
+    "years": 9.341617140457082
+   },
+   {
+    "route": [
+     "earth",
+     "earth",
+     "earth",
+     "mars",
+     "mars",
+     "ceres"
+    ],
+    "branches": [
+     3,
+     3,
+     0,
+     1,
+     0
+    ],
+    "dv_total_ms": 7328.316239086328,
+    "grid_dv_ms": 7465.3,
+    "years": 11.356578071323531
+   },
+   {
+    "route": [
+     "earth",
+     "mars",
+     "earth",
+     "earth",
+     "mars",
+     "mars",
+     "ceres"
+    ],
+    "branches": [
+     1,
+     0,
+     2,
+     0,
+     1,
+     0
+    ],
+    "dv_total_ms": 7345.197648970181,
+    "grid_dv_ms": 8140.2,
+    "years": 11.99997691335209
+   },
+   {
+    "route": [
+     "earth",
+     "mars",
+     "earth",
+     "earth",
+     "mars",
+     "mars",
+     "ceres"
+    ],
+    "branches": [
+     2,
+     0,
+     4,
+     0,
+     1,
+     0
+    ],
+    "dv_total_ms": 7346.38739322933,
+    "grid_dv_ms": 7909.9,
+    "years": 11.999981760736983
+   },
+   {
+    "route": [
+     "earth",
+     "earth",
+     "earth",
+     "mars",
+     "mars",
+     "ceres"
+    ],
+    "branches": [
+     2,
+     2,
+     0,
+     1,
+     0
+    ],
+    "dv_total_ms": 7350.510392579908,
+    "grid_dv_ms": 7539.9,
+    "years": 11.133179604376938
+   },
+   {
+    "route": [
+     "earth",
+     "mars",
+     "mars",
+     "ceres"
+    ],
+    "branches": [
+     0,
+     1,
+     0
+    ],
+    "dv_total_ms": 7434.088360211187,
+    "grid_dv_ms": 7495.9,
+    "years": 5.192807789498889
+   },
+   {
+    "route": [
+     "earth",
+     "mars",
+     "mars",
+     "mars",
+     "ceres"
+    ],
+    "branches": [
+     2,
+     2,
+     3,
+     0
+    ],
+    "dv_total_ms": 7554.894051143128,
+    "grid_dv_ms": 7925.1,
+    "years": 11.97436722649132
+   },
+   {
+    "route": [
+     "earth",
+     "mars",
+     "earth",
+     "earth",
+     "mars",
+     "mars",
+     "ceres"
+    ],
+    "branches": [
+     1,
+     0,
+     4,
+     0,
+     1,
+     0
+    ],
+    "dv_total_ms": 7565.056893483515,
+    "grid_dv_ms": 7823.2,
+    "years": 11.943902833848375
+   },
+   {
+    "route": [
+     "earth",
+     "mars",
+     "mars",
+     "ceres"
+    ],
+    "branches": [
+     2,
+     1,
+     1
+    ],
+    "dv_total_ms": 7590.515830233637,
+    "grid_dv_ms": 7888.8,
+    "years": 9.783874261373187
+   },
+   {
+    "route": [
+     "earth",
+     "earth",
+     "mars",
+     "mars",
+     "ceres"
+    ],
+    "branches": [
+     2,
+     2,
+     1,
+     1
+    ],
+    "dv_total_ms": 7591.89974250468,
+    "grid_dv_ms": 7966.4,
+    "years": 11.152577988723706
+   },
+   {
+    "route": [
+     "earth",
+     "earth",
+     "mars",
+     "mars",
+     "ceres"
+    ],
+    "branches": [
+     1,
+     2,
+     1,
+     1
+    ],
+    "dv_total_ms": 7593.631145755693,
+    "grid_dv_ms": 8119.4,
+    "years": 11.223671617543179
+   },
+   {
+    "route": [
+     "earth",
+     "mars",
+     "mars",
+     "earth",
+     "mars",
+     "ceres"
+    ],
+    "branches": [
+     0,
+     4,
+     0,
+     0,
+     2
+    ],
+    "dv_total_ms": 7660.3786539036555,
+    "grid_dv_ms": 7889.1,
+    "years": 11.582739576998442
+   },
+   {
+    "route": [
+     "earth",
+     "mars",
+     "earth",
+     "earth",
+     "mars",
+     "mars",
+     "ceres"
+    ],
+    "branches": [
+     1,
+     0,
+     0,
+     0,
+     3,
+     0
+    ],
+    "dv_total_ms": 7666.593389826214,
+    "grid_dv_ms": 8289.1,
+    "years": 11.999864439768082
+   },
+   {
+    "route": [
+     "earth",
+     "mars",
+     "mars",
+     "mars",
+     "ceres"
+    ],
+    "branches": [
+     1,
+     2,
+     1,
+     1
+    ],
+    "dv_total_ms": 7680.548205017107,
+    "grid_dv_ms": 8564.9,
+    "years": 11.465866401579857
+   },
+   {
+    "route": [
+     "earth",
+     "earth",
+     "mars",
+     "mars",
+     "ceres"
+    ],
+    "branches": [
+     3,
+     0,
+     3,
+     0
+    ],
+    "dv_total_ms": 7702.061760911112,
+    "grid_dv_ms": 8497.8,
+    "years": 10.323402005703585
+   },
+   {
+    "route": [
+     "earth",
+     "earth",
+     "earth",
+     "mars",
+     "mars",
+     "ceres"
+    ],
+    "branches": [
+     1,
+     3,
+     0,
+     3,
+     0
+    ],
+    "dv_total_ms": 7702.660972753128,
+    "grid_dv_ms": 8527.1,
+    "years": 11.766616406185769
+   },
+   {
+    "route": [
+     "earth",
+     "venus",
+     "venus",
+     "venus",
+     "earth",
+     "mars",
+     "ceres"
+    ],
+    "branches": [
+     2,
+     1,
+     2,
+     0,
+     0,
+     0
+    ],
+    "dv_total_ms": 7742.232888522562,
+    "grid_dv_ms": 8500.5,
+    "years": 7.756870813522585
+   }
+  ]
+ },
+ "total_wall_s": 180.85677218437195
+}

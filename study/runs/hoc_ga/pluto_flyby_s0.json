@@ -1,0 +1,247 @@
+{
+ "config": "hoc_ga",
+ "case": "pluto_flyby",
+ "dest": "pluto",
+ "seed": 0,
+ "cpu_budget_s": 1286.834407,
+ "flyby": {
+  "route": [
+   "earth",
+   "earth",
+   "jupiter",
+   "pluto"
+  ],
+  "dv_total_ms": 6862.9,
+  "propellant": {
+   "feasible": true,
+   "total_kg": 22657.4,
+   "by_stage_kg": {
+    "kick": 20000.0,
+    "spacecraft": 2657.4
+   },
+   "budget_dv_ms": 8399.3,
+   "shortfall_ms": 0.0,
+   "left_kg": 1542.6
+  },
+  "depart": "2027-03-01",
+  "arrive": "2044-03-17",
+  "duration_days": 6226.6,
+  "duration_years": 17.05,
+  "epochs_days": [
+   9920.723054807111,
+   660.0878327339888,
+   619.6837962012545,
+   4946.812850870587
+  ],
+  "branches": [
+   2,
+   0,
+   0
+  ],
+  "modes": [
+   "start",
+   "flyby",
+   "flyby",
+   "flyby"
+  ],
+  "legs": [
+   {
+    "from": "earth",
+    "to": "earth",
+    "depart": "2027-03-01",
+    "arrive": "2028-12-20",
+    "tof_days": 660.1,
+    "vinf_out_kms": 0.0,
+    "vinf_in_kms": 0.0,
+    "dv_dep_ms": 3200.1,
+    "dv_arr_ms": 0.0,
+    "arc": "start->flyby revs=1/1"
+   },
+   {
+    "from": "earth",
+    "to": "jupiter",
+    "depart": "2028-12-20",
+    "arrive": "2030-08-31",
+    "tof_days": 619.7,
+    "vinf_out_kms": 9.667,
+    "vinf_in_kms": 9.976,
+    "dv_dep_ms": 3662.8,
+    "dv_arr_ms": 0.0,
+    "arc": "flyby->flyby"
+   },
+   {
+    "from": "jupiter",
+    "to": "pluto",
+    "depart": "2030-08-31",
+    "arrive": "2044-03-17",
+    "tof_days": 4946.8,
+    "vinf_out_kms": 9.976,
+    "vinf_in_kms": 10.782,
+    "dv_dep_ms": 0.0,
+    "dv_arr_ms": 0.0,
+    "arc": "flyby->flyby"
+   }
+  ],
+  "check": {
+   "legs": [
+    {
+     "leg": "earth->earth",
+     "two_body_closure_km": 0.0,
+     "uncorrected_miss_km": 65669.3,
+     "midcourse_tcm_ms": 0.73,
+     "retarget_at": 0.5,
+     "corrected_miss_km": 0.025
+    },
+    {
+     "leg": "earth->jupiter",
+     "two_body_closure_km": 0.0,
+     "uncorrected_miss_km": 14959.0,
+     "midcourse_tcm_ms": 0.5,
+     "retarget_at": 0.5,
+     "corrected_miss_km": 0.021
+    },
+    {
+     "leg": "jupiter->pluto",
+     "two_body_closure_km": 0.0,
+     "uncorrected_miss_km": 1286260.1,
+     "midcourse_tcm_ms": 5.92,
+     "retarget_at": 0.5,
+     "corrected_miss_km": 0.414
+    }
+   ],
+   "flybys": [
+    {
+     "body": "earth",
+     "date": "2028-12-20",
+     "altitude_km": 300.0,
+     "min_altitude_km": 300.0,
+     "soi_km": 924649.2,
+     "dv_ms": 3662.83,
+     "vinf_in_kms": 0.0,
+     "vinf_out_kms": 9.667,
+     "turn_needed_deg": 112.937,
+     "turn_of_hyperbola_deg": 112.937
+    },
+    {
+     "body": "jupiter",
+     "date": "2030-08-31",
+     "altitude_km": 601977.4,
+     "min_altitude_km": 6000.0,
+     "soi_km": 48205582.4,
+     "dv_ms": 0.0,
+     "vinf_in_kms": 9.976,
+     "vinf_out_kms": 9.976,
+     "turn_needed_deg": 81.687,
+     "turn_of_hyperbola_deg": 81.687
+    }
+   ],
+   "tcm_total_ms": 7.15,
+   "passed": true
+  },
+  "propellant_with_tcm": {
+   "feasible": true,
+   "total_kg": 22666.4,
+   "by_stage_kg": {
+    "kick": 20000.0,
+    "spacecraft": 2666.4
+   },
+   "budget_dv_ms": 8399.3,
+   "shortfall_ms": 0.0,
+   "left_kg": 1533.6
+  },
+  "search_best_ms": 6882.048594725331
+ },
+ "flyby_stats": {
+  "sequences_tried": 368,
+  "search_cpu_s": 1301.3795700750002,
+  "wall_s": 325.4316077232361,
+  "log": [
+   [
+    202.7545900200001,
+    Infinity,
+    48
+   ],
+   [
+    395.90943551500015,
+    12553.950575328534,
+    92
+   ],
+   [
+    567.3614210480002,
+    12187.577541686394,
+    135
+   ],
+   [
+    712.1864700580002,
+    10262.164118507082,
+    173
+   ],
+   [
+    845.551745026,
+    10262.164118507082,
+    210
+   ],
+   [
+    953.778917224,
+    10262.164118507082,
+    241
+   ],
+   [
+    1017.9429729059999,
+    7247.06847130017,
+    265
+   ],
+   [
+    1059.4279383749997,
+    7247.06847130017,
+    280
+   ],
+   [
+    1091.2613387770002,
+    7247.06847130017,
+    292
+   ],
+   [
+    1120.1666571580006,
+    7247.06847130017,
+    304
+   ],
+   [
+    1151.2684621450007,
+    7247.06847130017,
+    315
+   ],
+   [
+    1180.8082691940006,
+    6882.048594725331,
+    327
+   ],
+   [
+    1217.1632301830005,
+    6882.048594725331,
+    339
+   ],
+   [
+    1237.9690955470005,
+    6882.048594725331,
+    346
+   ],
+   [
+    1256.5284846070003,
+    6882.048594725331,
+    352
+   ],
+   [
+    1281.4426129870003,
+    6882.048594725331,
+    361
+   ],
+   [
+    1301.3795700750002,
+    6882.048594725331,
+    368
+   ]
+  ],
+  "genes": 35
+ }
+}

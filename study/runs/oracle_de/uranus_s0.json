@@ -1,0 +1,238 @@
+{
+ "config": "oracle_de",
+ "case": "uranus",
+ "dest": "uranus",
+ "seed": 0,
+ "orbit": {
+  "route": [
+   "earth",
+   "venus",
+   "earth",
+   "earth",
+   "jupiter",
+   "uranus"
+  ],
+  "dv_total_ms": 4100.0,
+  "propellant": {
+   "feasible": true,
+   "total_kg": 17342.3,
+   "by_stage_kg": {
+    "kick": 17342.3,
+    "spacecraft": 0.0
+   },
+   "budget_dv_ms": 8399.3,
+   "shortfall_ms": 0.0,
+   "left_kg": 6857.7
+  },
+  "depart": "2029-10-05",
+  "arrive": "2049-12-31",
+  "duration_days": 7392.4,
+  "duration_years": 20.24,
+  "epochs_days": [
+   10870.065689308492,
+   187.88790053609208,
+   315.5243217677292,
+   828.7090141308211,
+   1021.4944041623133,
+   5038.818669655988
+  ],
+  "branches": [
+   0,
+   0,
+   1,
+   0,
+   0
+  ],
+  "modes": [
+   "start",
+   "flyby",
+   "flyby",
+   "flyby",
+   "flyby",
+   "orbit"
+  ],
+  "legs": [
+   {
+    "from": "earth",
+    "to": "venus",
+    "depart": "2029-10-05",
+    "arrive": "2030-04-11",
+    "tof_days": 187.9,
+    "vinf_out_kms": 3.657,
+    "vinf_in_kms": 5.61,
+    "dv_dep_ms": 3795.8,
+    "dv_arr_ms": 0.0,
+    "arc": "start->flyby"
+   },
+   {
+    "from": "venus",
+    "to": "earth",
+    "depart": "2030-04-11",
+    "arrive": "2031-02-20",
+    "tof_days": 315.5,
+    "vinf_out_kms": 5.61,
+    "vinf_in_kms": 9.654,
+    "dv_dep_ms": 0.0,
+    "dv_arr_ms": 0.0,
+    "arc": "flyby->flyby"
+   },
+   {
+    "from": "earth",
+    "to": "earth",
+    "depart": "2031-02-20",
+    "arrive": "2033-05-29",
+    "tof_days": 828.7,
+    "vinf_out_kms": 9.654,
+    "vinf_in_kms": 9.693,
+    "dv_dep_ms": 0.0,
+    "dv_arr_ms": 0.0,
+    "arc": "flyby->flyby revs=1/0"
+   },
+   {
+    "from": "earth",
+    "to": "jupiter",
+    "depart": "2033-05-29",
+    "arrive": "2036-03-16",
+    "tof_days": 1021.5,
+    "vinf_out_kms": 9.731,
+    "vinf_in_kms": 6.08,
+    "dv_dep_ms": 25.8,
+    "dv_arr_ms": 0.0,
+    "arc": "flyby->flyby"
+   },
+   {
+    "from": "jupiter",
+    "to": "uranus",
+    "depart": "2036-03-16",
+    "arrive": "2049-12-31",
+    "tof_days": 5038.8,
+    "vinf_out_kms": 6.08,
+    "vinf_in_kms": 3.323,
+    "dv_dep_ms": 0.0,
+    "dv_arr_ms": 278.5,
+    "arc": "flyby->orbit"
+   }
+  ],
+  "check": {
+   "legs": [
+    {
+     "leg": "earth->venus",
+     "two_body_closure_km": 0.0,
+     "uncorrected_miss_km": 3155.0,
+     "midcourse_tcm_ms": 0.65,
+     "retarget_at": 0.5,
+     "corrected_miss_km": 0.133
+    },
+    {
+     "leg": "venus->earth",
+     "two_body_closure_km": 0.0,
+     "uncorrected_miss_km": 21313.2,
+     "midcourse_tcm_ms": 0.7,
+     "retarget_at": 0.5,
+     "corrected_miss_km": 0.614
+    },
+    {
+     "leg": "earth->earth",
+     "two_body_closure_km": 0.0,
+     "uncorrected_miss_km": 163511.8,
+     "midcourse_tcm_ms": 5.4,
+     "retarget_at": 0.5,
+     "corrected_miss_km": 0.049
+    },
+    {
+     "leg": "earth->jupiter",
+     "two_body_closure_km": 0.0,
+     "uncorrected_miss_km": 92642.8,
+     "midcourse_tcm_ms": 1.72,
+     "retarget_at": 0.5,
+     "corrected_miss_km": 0.0
+    },
+    {
+     "leg": "jupiter->uranus",
+     "two_body_closure_km": 0.0,
+     "uncorrected_miss_km": 1470726.4,
+     "midcourse_tcm_ms": 5.93,
+     "retarget_at": 0.5,
+     "corrected_miss_km": 0.126
+    }
+   ],
+   "flybys": [
+    {
+     "body": "venus",
+     "date": "2030-04-11",
+     "altitude_km": 9260.8,
+     "min_altitude_km": 300.0,
+     "soi_km": 616280.4,
+     "dv_ms": 0.0,
+     "vinf_in_kms": 5.61,
+     "vinf_out_kms": 5.61,
+     "turn_needed_deg": 47.494,
+     "turn_of_hyperbola_deg": 47.494
+    },
+    {
+     "body": "earth",
+     "date": "2031-02-20",
+     "altitude_km": 5461.5,
+     "min_altitude_km": 300.0,
+     "soi_km": 924649.2,
+     "dv_ms": 0.0,
+     "vinf_in_kms": 9.654,
+     "vinf_out_kms": 9.654,
+     "turn_needed_deg": 30.778,
+     "turn_of_hyperbola_deg": 30.778
+    },
+    {
+     "body": "earth",
+     "date": "2033-05-29",
+     "altitude_km": 708.4,
+     "min_altitude_km": 300.0,
+     "soi_km": 924649.2,
+     "dv_ms": 25.82,
+     "vinf_in_kms": 9.693,
+     "vinf_out_kms": 9.731,
+     "turn_needed_deg": 43.873,
+     "turn_of_hyperbola_deg": 43.873
+    },
+    {
+     "body": "jupiter",
+     "date": "2036-03-16",
+     "altitude_km": 410910.5,
+     "min_altitude_km": 6000.0,
+     "soi_km": 48205582.4,
+     "dv_ms": 0.0,
+     "vinf_in_kms": 6.08,
+     "vinf_out_kms": 6.08,
+     "turn_needed_deg": 122.475,
+     "turn_of_hyperbola_deg": 122.475
+    }
+   ],
+   "tcm_total_ms": 14.4,
+   "passed": true
+  },
+  "propellant_with_tcm": {
+   "feasible": true,
+   "total_kg": 17379.9,
+   "by_stage_kg": {
+    "kick": 17379.9,
+    "spacecraft": 0.0
+   },
+   "budget_dv_ms": 8399.3,
+   "shortfall_ms": 0.0,
+   "left_kg": 6820.1
+  }
+ },
+ "orbit_stats": {
+  "inner_ms": [
+   5060.108818669336,
+   4100.14252390521,
+   5059.027037897351,
+   5274.7957575349665,
+   5274.94027137581,
+   9015.548221097164,
+   5297.846307908027,
+   7927.839885803036
+  ],
+  "cpu_s": 275.780038604,
+  "planner_ms": 4041.08
+ }
+}

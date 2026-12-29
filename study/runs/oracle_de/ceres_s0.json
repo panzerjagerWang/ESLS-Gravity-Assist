@@ -1,0 +1,202 @@
+{
+ "config": "oracle_de",
+ "case": "ceres",
+ "dest": "ceres",
+ "seed": 0,
+ "orbit": {
+  "route": [
+   "earth",
+   "mars",
+   "mars",
+   "mars",
+   "ceres"
+  ],
+  "dv_total_ms": 9798.5,
+  "propellant": {
+   "feasible": false,
+   "total_kg": 24200.0,
+   "by_stage_kg": {
+    "kick": 20000.0,
+    "spacecraft": 4200.0
+   },
+   "budget_dv_ms": 8399.3,
+   "shortfall_ms": 1399.2,
+   "left_kg": 0.0
+  },
+  "depart": "2028-11-17",
+  "arrive": "2037-11-13",
+  "duration_days": 3283.6,
+  "duration_years": 8.99,
+  "epochs_days": [
+   10547.63123389353,
+   288.4106248134954,
+   949.6519313543193,
+   1440.983611554564,
+   604.5058372844452
+  ],
+  "branches": [
+   0,
+   2,
+   1,
+   0
+  ],
+  "modes": [
+   "start",
+   "flyby",
+   "flyby",
+   "flyby",
+   "orbit"
+  ],
+  "legs": [
+   {
+    "from": "earth",
+    "to": "mars",
+    "depart": "2028-11-17",
+    "arrive": "2029-09-01",
+    "tof_days": 288.4,
+    "vinf_out_kms": 3.114,
+    "vinf_in_kms": 3.081,
+    "dv_dep_ms": 3635.3,
+    "dv_arr_ms": 0.0,
+    "arc": "start->flyby"
+   },
+   {
+    "from": "mars",
+    "to": "mars",
+    "depart": "2029-09-01",
+    "arrive": "2032-04-08",
+    "tof_days": 949.7,
+    "vinf_out_kms": 1.948,
+    "vinf_in_kms": 1.948,
+    "dv_dep_ms": 631.8,
+    "dv_arr_ms": 0.0,
+    "arc": "flyby->flyby revs=1/1"
+   },
+   {
+    "from": "mars",
+    "to": "mars",
+    "depart": "2032-04-08",
+    "arrive": "2036-03-19",
+    "tof_days": 1441.0,
+    "vinf_out_kms": 4.641,
+    "vinf_in_kms": 4.808,
+    "dv_dep_ms": 1480.2,
+    "dv_arr_ms": 0.0,
+    "arc": "flyby->flyby revs=1/0"
+   },
+   {
+    "from": "mars",
+    "to": "ceres",
+    "depart": "2036-03-19",
+    "arrive": "2037-11-13",
+    "tof_days": 604.5,
+    "vinf_out_kms": 4.808,
+    "vinf_in_kms": 4.526,
+    "dv_dep_ms": 0.0,
+    "dv_arr_ms": 4051.1,
+    "arc": "flyby->orbit"
+   }
+  ],
+  "check": {
+   "legs": [
+    {
+     "leg": "earth->mars",
+     "two_body_closure_km": 0.0,
+     "uncorrected_miss_km": 14761.1,
+     "midcourse_tcm_ms": 0.81,
+     "retarget_at": 0.5,
+     "corrected_miss_km": 0.276
+    },
+    {
+     "leg": "mars->mars",
+     "two_body_closure_km": 0.0,
+     "uncorrected_miss_km": 13183.5,
+     "midcourse_tcm_ms": 0.24,
+     "retarget_at": 0.5,
+     "corrected_miss_km": 0.016
+    },
+    {
+     "leg": "mars->mars",
+     "two_body_closure_km": 0.0,
+     "uncorrected_miss_km": 1892650.1,
+     "midcourse_tcm_ms": 8.31,
+     "retarget_at": 0.5,
+     "corrected_miss_km": 0.009
+    },
+    {
+     "leg": "mars->ceres",
+     "two_body_closure_km": 0.0,
+     "uncorrected_miss_km": 186490.6,
+     "midcourse_tcm_ms": 7.05,
+     "retarget_at": 0.5,
+     "corrected_miss_km": 0.0
+    }
+   ],
+   "flybys": [
+    {
+     "body": "mars",
+     "date": "2029-09-01",
+     "altitude_km": 2810.2,
+     "min_altitude_km": 200.0,
+     "soi_km": 577239.2,
+     "dv_ms": 631.79,
+     "vinf_in_kms": 3.081,
+     "vinf_out_kms": 1.948,
+     "turn_needed_deg": 65.084,
+     "turn_of_hyperbola_deg": 65.084
+    },
+    {
+     "body": "mars",
+     "date": "2032-04-08",
+     "altitude_km": 200.0,
+     "min_altitude_km": 200.0,
+     "soi_km": 577239.2,
+     "dv_ms": 1480.25,
+     "vinf_in_kms": 1.948,
+     "vinf_out_kms": 4.641,
+     "turn_needed_deg": 70.175,
+     "turn_of_hyperbola_deg": 70.175
+    },
+    {
+     "body": "mars",
+     "date": "2036-03-19",
+     "altitude_km": 1040.2,
+     "min_altitude_km": 200.0,
+     "soi_km": 577239.2,
+     "dv_ms": 0.0,
+     "vinf_in_kms": 4.808,
+     "vinf_out_kms": 4.808,
+     "turn_needed_deg": 34.268,
+     "turn_of_hyperbola_deg": 34.268
+    }
+   ],
+   "tcm_total_ms": 16.41,
+   "passed": true
+  },
+  "propellant_with_tcm": {
+   "feasible": false,
+   "total_kg": 24200.0,
+   "by_stage_kg": {
+    "kick": 20000.0,
+    "spacecraft": 4200.0
+   },
+   "budget_dv_ms": 8399.3,
+   "shortfall_ms": 1415.6,
+   "left_kg": 0.0
+  }
+ },
+ "orbit_stats": {
+  "inner_ms": [
+   10823.699537804783,
+   19277.508210797067,
+   10348.865203641042,
+   10535.098995229053,
+   10362.75603586241,
+   10112.840114730436,
+   9873.479914635162,
+   9798.483822115299
+  ],
+  "cpu_s": 171.327642693,
+  "planner_ms": 6790.6900000000005
+ }
+}
